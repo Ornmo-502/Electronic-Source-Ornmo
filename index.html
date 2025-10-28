@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كلية القانون - أورنمو | الانتقال إلى موقع المرجة</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #c53030;
+            --accent: #d69e2e;
+            --light: #f7fafc;
+            --dark: #2d3748;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, #2d3748 100%);
+            color: var(--light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        .college-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .college-subtitle {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            width: 100%;
+            margin-bottom: 40px;
+        }
+        
+        .redirect-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            max-width: 550px;
+            width: 100%;
+            color: var(--dark);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .redirect-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-header {
+            margin-bottom: 25px;
+        }
+        
+        .card-title {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .card-subtitle {
+            font-size: 1.1rem;
+            color: var(--secondary);
+        }
+        
+        .logo-container {
+            margin: 25px 0;
+            display: flex;
+            justify-content: center;
+        }
+        
+        .logo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            border: 3px solid var(--accent);
+        }
+        
+        .redirect-text {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            color: var(--dark);
+        }
+        
+        .spinner-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(243, 243, 243, 0.8);
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            width: 70px;
+            height: 70px;
+            animation: spin 1.5s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .countdown {
+            font-size: 1.2rem;
+            margin: 20px 0;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .manual-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 14px 35px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .manual-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .info-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+        }
+        
+        .info-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .info-list {
+            list-style: none;
+            text-align: right;
+        }
+        
+        .info-list li {
+            margin-bottom: 15px;
+            padding-right: 20px;
+            position: relative;
+        }
+        
+        .info-list li:before {
+            content: "•";
+            color: var(--accent);
+            font-size: 1.5rem;
+            position: absolute;
+            right: 0;
+        }
+        
+        .copyright-btn {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 25px;
+            background: transparent;
+            color: var(--accent);
+            text-decoration: none;
+            border: 2px solid var(--accent);
+            border-radius: 30px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .copyright-btn:hover {
+            background: var(--accent);
+            color: var(--primary);
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            width: 100%;
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+        }
+        
+        @media (max-width: 768px) {
+            .college-name {
+                font-size: 2rem;
+            }
+            
+            .college-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .redirect-card, .info-section {
+                padding: 25px;
+            }
+            
+            .main-content {
+                gap: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1 class="college-name">كلية القانون - أورنمو</h1>
+            <p class="college-subtitle">منبع القانون والدراسات القانونية</p>
+        </header>
+        
+        <div class="main-content">
+            <div class="redirect-card">
+                <div class="card-header">
+                    <h2 class="card-title">جاري تحويلك إلى موقع المرجة</h2>
+                    <p class="card-subtitle">البوابة الإلكترونية لكلية القانون - أورنمو</p>
+                </div>
+                
+                <div class="logo-container">
+                    <img src="https://i.postimg.cc/C5ntjHwd/IMG-20250806-WA0010.jpg" alt="شعار كلية القانون - أورنمو" class="logo">
+                </div>
+                
+                <p class="redirect-text">سيتم تحويلك تلقائيًا إلى موقع المرجة الإلكتروني خلال ثوانٍ قليلة</p>
+                
+                <div class="spinner-container">
+                    <div class="spinner"></div>
+                </div>
+                
+                <div class="countdown" id="countdown">سيتم التوجيه خلال: <span id="timer">5</span> ثوانٍ</div>
+                
+                <a href="https://mail.almerja.com/index.php" class="manual-link">انقر للانتقال الآن</a>
+            </div>
+            
+            <div class="info-section">
+                <h3 class="info-title">معلومات عن الكلية</h3>
+                <ul class="info-list">
+                    <li>كلية القانون - أورنمو هي صرح أكاديمي رائد في مجال التعليم القانوني</li>
+                    <li>تقدم برامج دراسية متخصصة في مختلف فروع القانون</li>
+                    <li>تهدف إلى إعداد كوادر قانونية مؤهلة للمساهمة في بناء المجتمع</li>
+                    <li>توفر بيئة تعليمية محفزة ومرافق متطورة للطلاب</li>
+                    <li>تضم هيئة تدريسية متميزة من الأساتذة والمحامين البارزين</li>
+                </ul>
+                
+                <a href="https://z0z0502.github.io/download-/" class="copyright-btn">موقع  تحمبل تطبيف أورنمو</a>
+            </div>
+        </div>
+        
+        <footer class="footer">
+            <p>جميع الحقوق محفوظة © -2026-2022 كلية القانون - أورنمو | منبع القانون والدراسات القانونية</p>
+        </footer>
+    </div>
+
+    <script>
+        // إعادة التوجيه بعد 5 ثوانٍ
+        let seconds = 10;
+        const countdownElement = document.getElementById('timer');
+        
+        const countdown = setInterval(function() {
+            seconds--;
+            countdownElement.textContent = seconds;
+            
+            if (seconds <= 0) {
+                clearInterval(countdown);
+                window.location.href = "https://mail.almerja.com/index.php";
+            }
+        }, 1000);
+
+        // بديل فوري إذا فشل التوجيه التلقائي
+        document.querySelector('.manual-link').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.location.href = this.href;
+        });
+    </script>
+</body>
+</html>
